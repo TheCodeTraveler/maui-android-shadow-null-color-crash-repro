@@ -11,6 +11,8 @@ On Windows, the same happens with a `null` color as a `Border.Stroke` (`ColorExt
 
 The C# conversion from `Color` to `Brush` turns a `null` color into `Brush.Default`, a `SolidColorBrush` whose `Color` is `null`. A `null` **Brush** does not crash.
 
+Reported as https://github.com/dotnet/maui/issues/42426.
+
 ## Run it
 
 With an Android emulator running:
