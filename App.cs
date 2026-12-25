@@ -44,11 +44,14 @@ public class App : Application
 			_ => throw new ArgumentException($"Unknown case: {reproCase}")
 		};
 
-		var shadowBrush = card.Shadow?.Brush;
-		ReproLog.Write($"case={reproCase} shadow={(card.Shadow is null ? "null" : "set")} brush={shadowBrush?.GetType().Name ?? "null"} brushColor={(shadowBrush as SolidColorBrush)?.Color?.ToArgbHex() ?? "null"}");
+		ReproLog.Write($"case={reproCase} shadowBrush={Describe(card.Shadow?.Brush)} strokeBrush={Describe(card.Stroke)}");
 
 		return card;
 	}
+
+	static string Describe(Brush? brush) => brush is SolidColorBrush solidBrush
+		? $"{solidBrush.GetType().Name}(Color={solidBrush.Color?.ToArgbHex() ?? "null"})"
+		: brush?.GetType().Name ?? "null";
 }
 
 public static class ReproLog
