@@ -32,3 +32,5 @@ dotnet build -t:Run -f net11.0-android
 The workflow is green only when every result matches. It also runs `stroke-color` (a real Stroke color) on iOS and Windows.
 
 Versions: .NET SDK 11.0.100, workload set 11.0.100.1, Microsoft.Maui.Controls 11.0.20. Android API 36 emulator, iOS 27.2 simulator, Windows Server 2025 (unpackaged app).
+
+CI run: https://github.com/TheCodeTraveler/maui-android-shadow-null-color-crash-repro/actions/runs/51749932476
